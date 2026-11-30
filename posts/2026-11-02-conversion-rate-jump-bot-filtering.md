@@ -91,6 +91,6 @@ No. The filter changes your reports. Bots can still visit; they are just counted
 
 ### Should I change my CRO plans?
 
-Not the plans, the baseline. Conversion rate is still useful for comparing periods measured the same way. Just don't let a measurement change claim credit for work that hasn't shipped yet.
+Not the plans, the baseline. [In-house or outside CRO help](/blog/shopify-cro-in-house-or-external/) is still the same choice. Conversion rate is still useful for comparing periods measured the same way. Just don't let a measurement change claim credit for work that hasn't shipped yet.
 
 If you want a second pair of eyes on your Black Friday numbers before the targets go to the board, I'm happy to look.

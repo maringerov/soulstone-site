@@ -31,7 +31,7 @@ The Fall '26 Edition page lists the same change as "Simpler layout for payment m
 
 ### Why that matters for CRO
 
-If you ran payment-step tests earlier this year against a radio list, the page shape has changed for stores that already have tiles. The offer that sat next to a long list may sit differently next to a compact grid. Do not credit or blame a campaign for a layout Shopify moved under you. Note the payment layout in the baseline for November, the same way you note the September [session measurement update and bot filtering](/blog/conversion-rate-jump-bot-filtering/) when you read conversion rate.
+Who owns that baseline is part of [in-house or outside CRO help](/blog/shopify-cro-in-house-or-external/). If you ran payment-step tests earlier this year against a radio list, see [running A/B tests on Shopify](/blog/ab-testing-on-shopify/) for how to rerun them fairly. The page shape has changed for stores that already have tiles. The offer that sat next to a long list may sit differently next to a compact grid. Do not credit or blame a campaign for a layout Shopify moved under you. Note the payment layout in the baseline for November, the same way you note the September [session measurement update and bot filtering](/blog/conversion-rate-jump-bot-filtering/) when you read conversion rate.
 
 ## What must not be planned for Black Friday?
 

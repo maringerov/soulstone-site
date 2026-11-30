@@ -71,12 +71,12 @@ Run the campaign in a real cart on a preview theme, on phone and desktop. The li
 1. Gifts and discounts are switched on, and every active tier has a product and a spend amount.
 2. Thresholds are checked for each market, including any country overrides.
 3. Below the threshold there is no gift. At the threshold the gift adds itself. Change the quantity and check that the gift moves up or down a tier.
-4. The gift line is free at checkout, not only in the cart.
+4. The gift line is free at checkout, not only in the cart. A price test is a different flow; the [price testing post](/blog/ab-test-product-prices-shopify/) covers that.
 5. Hidden products are out of search and listings, and present in the one collection they belong to.
 6. Members only products show the right button for a guest, a logged-in non-member and a member.
 7. Any testing switches used during QA are turned off before publish.
 
-Write down what you saw. A short note with the date and the result is enough.
+Write down what you saw. Layout and offer tests follow the same discipline as [running A/B tests on Shopify](/blog/ab-testing-on-shopify/). A short note with the date and the result is enough.
 
 ## Questions I get about this
 

@@ -17,7 +17,7 @@ A price test is the cheapest way to find out whether the price still fits what t
 
 ## How does a price test work on Shopify?
 
-The app splits visitors into groups and keeps each visitor in the same group when they come back. Each group sees its own price everywhere: collection page, product page, quick add, cart and checkout.
+The app splits visitors into groups and keeps each visitor in the same group when they come back. The same split discipline applies to theme and cart tests too; see [running A/B tests on Shopify](/blog/ab-testing-on-shopify/). Each group sees its own price everywhere: collection page, product page, quick add, cart and checkout.
 
 Checkout is the part to check. If the product page shows the test price and checkout charges the old one, you don't have a test. You have a broken promise.
 
@@ -51,7 +51,7 @@ Two more splits are worth reading:
 
 ## How much traffic do you need?
 
-A common rule of thumb in CRO work is around 1,000 orders per variation before you trust a revenue result. Many premium stores don't sell that many of one product in a month.
+A common rule of thumb in [CRO work](/blog/shopify-cro-in-house-or-external/) is around 1,000 orders per variation before you trust a revenue result. Many premium stores don't sell that many of one product in a month.
 
 That doesn't rule out price testing. It changes the plan. Test one price step across a group of products instead of one product, run it longer, and accept a wider margin of error. Compare the groups inside the test period, never the test against last month. This autumn Shopify started [filtering more bot traffic](/blog/conversion-rate-jump-bot-filtering/), and that moved conversion rates on its own.
 

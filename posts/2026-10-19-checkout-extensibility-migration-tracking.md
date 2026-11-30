@@ -72,7 +72,7 @@ For ad platforms, also turn on the server-side option if the app has one (enhanc
 
 ## How do I replace a visible customization?
 
-Anything the buyer saw, such as a delivery note, a survey, an upsell or a loyalty message, becomes a block. Install an app that offers it as a checkout or customer account block, or build a small UI extension in a custom app. Then place it in the checkout editor.
+Anything the buyer saw, such as a delivery note, a survey, an upsell or a loyalty message, becomes a block. Install an app that offers it as a checkout or [customer account](/blog/shopify-customer-account-extensions/) block, or build a small UI extension in a custom app. Then place it in the checkout editor.
 
 Non-Plus stores can customize the Thank you and Order status pages this way. Blocks on the information, shipping and payment steps are Plus only. For the full map of which tool takes which change, including Functions and branding, see [how to customize Shopify checkout with extensibility](/blog/customize-shopify-checkout-extensibility/). Native custom checkout fields from Fall 26 are not live yet and will not ship before Black Friday; [Shopify Fall 26 Edition checkout](/blog/fall-26-checkout-bfcm/) has what is live.
 
