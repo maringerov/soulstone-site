@@ -25,7 +25,7 @@ Check the tracking too. If GA4 and Shopify don't agree on the order count, or a 
 - **Priorities:** turning that research into a ranked list of changes and tests.
 - **Design and copy:** the new product page section, the clearer offer, the better images.
 - **Development:** building it in the theme, checkout extensions or an app, without slowing the store down.
-- **Testing:** setting up the test, checking it works in every market, and calling the result honestly.
+- **Testing:** [setting up the test](/blog/ab-testing-on-shopify/), checking it works in every market, and calling the result honestly.
 
 Few people are strong at all five. When a brand says "we need a CRO hire", the first question is which of these is missing.
 

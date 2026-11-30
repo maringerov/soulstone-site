@@ -42,7 +42,7 @@ For checkout, the supported values are:
 
 Any app with a Checkout or Customer Account UI extension that reads metafields from the TOML. On the stores I work with, that is usually one of these:
 
-- A loyalty or account page extension that reads a customer metafield (a loyalty tier or a points balance).
+- A loyalty or [customer account page extension](/blog/shopify-customer-account-extensions/) that reads a customer metafield (a loyalty tier or a points balance).
 - A checkout note or banner that reads a product or variant metafield (refill information, a gift note, a delivery warning).
 - A B2B checkout block that reads company or location data.
 

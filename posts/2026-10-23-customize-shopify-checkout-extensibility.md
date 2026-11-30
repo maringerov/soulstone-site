@@ -21,7 +21,7 @@ What replaced it is a set of extension points rather than a template:
 
 - **Checkout UI extensions** render inside checkout as blocks. Each one runs in a sandbox, separate from the page and from other extensions, with no access to the page's HTML or to payment details. Merchants place them in the checkout and accounts editor.
 - **Shopify Functions** run on Shopify's side, in the discount, delivery, payment and validation steps of a purchase. They return a list of operations, never UI.
-- **Branding** lives in the checkout and accounts editor: logo, colours, fonts, corner radius, section styles. Plus stores get the rest through the GraphQL Admin API. As of API version 2026-04 that is the Checkout and Accounts Configuration API, which replaced the Checkout Branding API and applies one set of brand settings across checkout, customer accounts and sign-in.
+- **Branding** lives in the checkout and accounts editor: logo, colours, fonts, corner radius, section styles. Plus stores get the rest through the GraphQL Admin API. As of API version 2026-04 that is the Checkout and Accounts Configuration API, which replaced the Checkout Branding API and applies one set of brand settings across checkout, [customer accounts](/blog/shopify-customer-account-extensions/) and sign-in.
 - **Web pixels** in Settings, Customer events, as app pixels or custom pixels, replace every tracking snippet.
 
 Nothing from your theme runs in checkout. App embeds and `theme.liquid` stop at the cart, by design, so Shopify can update checkout without breaking stores.
