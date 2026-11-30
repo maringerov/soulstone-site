@@ -23,6 +23,10 @@ Fails on
     Graph card cannot leave a stale name behind
   * a blog post without exactly one in-article Win Chat promo card or exactly
     one teardown card, or either card on a page that is not a post
+  * a blog post whose teardown card does not link the store audit checklist
+    with ?from= set to that post, or a blog post missing from the sitemap
+  * a page whose footer does not link /store-audit/ once, or a footer bundle
+    that does not
   * a "Book a teardown" link in the header or footer of any page, or in the
     header, footer and page bundles, that does not point at /teardown/
   * the teardown request form: a page with the form markers but not exactly
@@ -315,6 +319,8 @@ def main() -> int:
                             ("window.__ssConsent", "cookie consent script"),
                             ("window.__ssAttr", "first-touch attribution script"),
                             ('parts.push("from="+from)', "same-host from= path in attribution notes"),
+                            ("function queryFrom()", "from= query preferred over the referrer"),
+                            ('from=queryFrom();if(!from||from===(location.pathname||"/"))from=refFrom()', "post path kept through the checklist hop"),
                             ('<a href="/privacy/" class="text-ploy-text-primary/85 transition-colors hover:text-ploy-accent-primary">Privacy</a>', "footer privacy link")]:
             if attr not in h:
                 errors.append(f"{rel}: missing {label}")
@@ -372,8 +378,18 @@ def main() -> int:
         card_asides = h.count(TEARDOWN_CTA_ASIDE)
         if is_post and (cards != 1 or card_asides != 1):
             errors.append(f"{rel}: every post needs exactly one teardown card, found {cards} marker(s) and {card_asides} aside(s)")
+        if is_post:
+            post_path = "/" + page.parent.relative_to(REPO).as_posix().strip("/") + "/"
+            audit_href = f'href="/store-audit/?from={post_path}"'
+            if audit_href not in h:
+                errors.append(f"{rel}: teardown card must link {audit_href}")
+            if "Run the store audit checklist first, then book a teardown" not in h:
+                errors.append(f"{rel}: teardown card missing the store audit line")
         if not is_post and (cards or card_asides):
             errors.append(f"{rel}: teardown card belongs in posts only")
+        audit_footer = h.count('<a href="/store-audit/" class="text-ploy-text-primary/85 transition-colors hover:text-ploy-accent-primary">Store audit</a>')
+        if audit_footer != 1:
+            errors.append(f"{rel}: expected one footer Store audit link, found {audit_footer}")
         errors += teardown_link_errors(h, rel)
         errors += teardown_form_errors(h, rel)
         if re.search(r"\{\{[a-z_]+\}\}", h):
@@ -424,6 +440,8 @@ def main() -> int:
         bad = sorted({u for u in BUNDLE_HEADER_CTA.findall(text) + BUNDLE_FOOTER_LINK.findall(text) if u != TEARDOWN_PATH})
         if bad:
             errors.append(f"{rel}: Book a teardown must point at {TEARDOWN_PATH}, found {bad}")
+        if js.name.startswith("site-footer.") and '{label:"Store audit",href:"/store-audit/"}' not in text:
+            errors.append(f"{rel}: footer bundle missing the Store audit link")
 
     for xml in ["sitemap-0.xml", "sitemap-index.xml", "rss.xml"]:
         try:
@@ -435,6 +453,14 @@ def main() -> int:
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
     if len(locs) != len(set(locs)):
         errors.append("sitemap-0.xml: duplicate <loc> entries")
+    loc_set = set(locs)
+    if ORIGIN + "/store-audit/" not in loc_set:
+        errors.append("sitemap-0.xml: /store-audit/ is missing")
+    for page in pages():
+        if page.parent.parent == REPO / "blog":
+            loc = page_url(page)
+            if loc not in loc_set:
+                errors.append(f"sitemap-0.xml: blog post missing: {loc}")
     if sitemap.count("<url>") != sitemap.count("<lastmod>"):
         errors.append("sitemap-0.xml: every <url> needs a <lastmod>")
     if any(GOOGLE_VERIFICATION in loc for loc in locs):

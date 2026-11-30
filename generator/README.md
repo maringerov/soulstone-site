@@ -71,7 +71,7 @@ both places but not text drift between them.
 
 | Output | Source |
 |---|---|
-| `blog/<slug>/index.html` | `posts/*.md` and `generator/templates/post.html`, plus one in-article Win Chat promo card (`ARTICLE_PROMO` in `build.py`) placed by `promo_position()` and one teardown card (`TEARDOWN_CTA`) before the author box; legacy posts get both cards in place |
+| `blog/<slug>/index.html` | `posts/*.md` and `generator/templates/post.html`, plus one in-article Win Chat promo card (`ARTICLE_PROMO` in `build.py`) placed by `promo_position()` and one teardown card (`teardown_cta()`) before the author box; legacy posts get both cards in place |
 | `<path>/index.html` (for example `privacy/index.html`) | `pages/*.md` and `generator/templates/page.html` |
 | `blog/index.html`, `tag/<tag>/index.html` | all posts (Markdown and legacy HTML) |
 | the teardown request form between `<!-- teardown-form:start -->` / `:end -->` on `/` and `/teardown/` | `TEARDOWN_FORM` in `build.py`, see Teardown request form below |
@@ -120,9 +120,13 @@ the URL has `utm_source`, `utm_medium` or `utm_campaign` (and, when present,
 `{utm_source, utm_medium, utm_campaign, utm_content, referrer_host, landing, ts}`
 in `localStorage` under `ss_attr`. The first record wins for 30 days; a later
 visit does not overwrite it. Same-host referrers are not stored as first
-touch. When the teardown form reads the notes back, a same-host referrer is
-appended as `from=<pathname>` (no query string) so a click from a blog post
-is visible without replacing an external first touch. Storage access sits in
+touch. When the teardown form reads the notes back, `from=<pathname>` is
+taken from a safe trailing-slash `from` query on the form page when one is
+present, and otherwise from the same-host referrer (path only, no query
+string). The end-of-post checklist link is `/store-audit/?from=<post>`.
+On `/store-audit/`, links to `/teardown/` copy that query, or the same-host
+referrer when the query is absent, so the checklist hop still names the post.
+The query is not stored in the first-touch record. Storage access sits in
 `try/catch`. With JavaScript off, nothing is stored.
 
 ## Favicon and app icons
@@ -240,12 +244,14 @@ card, or if the card turns up on a page that is not a post.
 
 ## Teardown card and the teardown note
 
-Every post ends with one teardown card (`TEARDOWN_CTA` in `build.py`, wrapped
+Every post ends with one teardown card (`teardown_cta()` in `build.py`, wrapped
 in `<!-- teardown-cta:start -->` / `:end -->`) placed directly before the
 author box, in the same order as the mid-post Win Chat promo: an eyebrow, a
 heading, one line (`TEARDOWN_NOTE`) on what the 30 minutes cover and who they
 are for, then a button to `/teardown/` (the same target as the header and
-footer buttons, with no query string). The card uses the same CSS rules as
+footer buttons, with no query string). Under the button, the line "Run the
+store audit checklist first, then book a teardown" links to
+`/store-audit/?from=<post path>`. The card uses the same CSS rules as
 `.ss-article-promo` (padding, green border, tinted background) and has no
 extra top hairline. The note is built from the FAQ and landing page copy.
 The card holds no `<div>`, because `article_body_span()` finds the end of the
@@ -275,8 +281,8 @@ The form posts `application/x-www-form-urlencoded` to the Apps Script endpoint
 required), `revenue_band`, `country`, `main_problem`, `source_page` (hidden,
 set to `location.pathname`, capped at 300 characters), `notes` (hidden, a
 compact first-touch string capped at 1000 characters, plus `from=<pathname>`
-when the referrer is another page on this site, or `ref=direct` when there
-is neither) and `website` (a honeypot: visually hidden,
+from a safe `from` query on this page, otherwise the same-host referrer, or
+`ref=direct` when there is neither) and `website` (a honeypot: visually hidden,
 `aria-hidden`, `tabindex="-1"`, `autocomplete="off"`; a filled-in value is
 treated as sent without posting). The field names are the endpoint's contract.
 The script validates on the client (inline messages, `aria-invalid`, focus on
@@ -347,8 +353,10 @@ the page templates and in the React island
 together (the `Privacy` link in the Studio column is an example) or hydration
 replaces the footer with the bundle's version. The `Book a teardown` link in
 the Studio column goes to `/teardown/`, like the header button and the post
-card. The lint fails if a page has no footer link to `/privacy` or if the
-footer teardown link points anywhere else.
+card. The same column links `Store audit` to `/store-audit/`, directly above
+that teardown link. The header nav does not. The lint fails if a page has no
+footer link to `/privacy` or to `/store-audit/`, or if the footer teardown
+link points anywhere else.
 
 ## Trailing slashes
 

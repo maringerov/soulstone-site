@@ -276,20 +276,13 @@ BUTTON_CLASS = (
 # hairline). The markers let a rebuild replace it in place; it carries
 # not-prose so the typography plugin leaves it alone, and it holds no <div>
 # because article_body_span() finds the end of the body by the last </div>
-# before the author box.
+# before the author box. Under the button, one line points at the checklist
+# with ?from=<this post> so a later teardown request can still name the post.
 TEARDOWN_CTA_START = "<!-- teardown-cta:start -->"
 TEARDOWN_CTA_END = "<!-- teardown-cta:end -->"
-TEARDOWN_CTA = (
-    f"{TEARDOWN_CTA_START}"
-    '<aside class="not-prose ss-teardown-cta" aria-label="Book a teardown">'
-    '<p class="font-mono text-[0.72rem] uppercase tracking-[0.24em] text-ploy-accent-primary">Next step</p>'
-    '<p class="mt-4 font-heading text-2xl leading-tight tracking-tight text-ploy-text-primary sm:text-3xl">Start with a 30-minute store teardown.</p>'
-    f'<p class="{TEARDOWN_NOTE_CLASS}">{TEARDOWN_NOTE}</p>'
-    f'<a href="{TEARDOWN_PATH}" class="ss-teardown-cta-button mt-8 {BUTTON_CLASS}">{TEARDOWN_LABEL}</a>'
-    '<p class="mt-4 text-sm leading-relaxed text-ploy-text-secondary"><a href="/store-audit/" class="text-ploy-accent-primary underline underline-offset-4 transition-opacity hover:opacity-80">Want to walk the store yourself first?</a></p>'
-    "</aside>"
-    f"{TEARDOWN_CTA_END}"
-)
+AUDIT_PATH = "/store-audit/"
+AUDIT_LINE = "Run the store audit checklist first, then book a teardown"
+AUDIT_LINK_CLASS = "text-ploy-accent-primary underline underline-offset-4 transition-opacity hover:opacity-80"
 
 # The teardown request form. One markup constant, written by the build between
 # the teardown-form markers wherever they appear: inside the homepage contact
@@ -474,10 +467,13 @@ MANIFEST_ICONS = [
 # posts, runs it, but it does not read ss_consent and does not set a cookie.
 # It records the first visit that arrives with utm_source, utm_medium or
 # utm_campaign, or with a referrer from another host, and keeps that record
-# for 30 days. A same-host referrer is not stored as first touch; when the
-# form reads the notes back, that path is appended as from=<pathname> so a
-# click from a blog post is visible without overwriting an external first
-# touch. The teardown form reads the string through __ssAttrNotes.
+# for 30 days. A same-host referrer is not stored as first touch. When the
+# form reads the notes back, from=<pathname> is a safe trailing-slash path
+# from the page's own ?from= query when that is set, otherwise the same-host
+# referrer. A checklist link carries ?from=<post> and /store-audit/ copies
+# that value onto its /teardown/ links, so the extra hop does not replace the
+# post with /store-audit/. Neither path is written into the first-touch
+# record. The teardown form reads the string through __ssAttrNotes.
 ANALYTICS_START = "<!-- soulstone-analytics:start -->"
 ANALYTICS_END = "<!-- soulstone-analytics:end -->"
 CONSENT_KEY = "ss_consent"
@@ -545,6 +541,9 @@ ATTR_JS = (
     'if(!m)return null;return{host:bare(m[1].toLowerCase()),path:m[2]||"/"}}'
     'function refHost(){var r=refMatch();if(!r||!r.host||r.host===bare(location.hostname))return "";return r.host}'
     'function refFrom(){var r=refMatch();if(!r||!r.host||r.host!==bare(location.hostname))return "";return clean(r.path,300)}'
+    'function safePath(f){var i,parts;f=clean(f,300);if(!f||f.charAt(0)!=="/"||f.charAt(f.length-1)!=="/"||f.indexOf("//")>=0)return"";parts=f.split("/");'
+    'for(i=1;i<parts.length-1;i++){if(!/^[a-z0-9-]+$/.test(parts[i]))return""}return f}'
+    'function queryFrom(){var q;try{q=query()}catch(e){return""}return safePath(q.from)}'
     "function capture(){var cur=read();if(cur)return cur;var q;try{q=query()}catch(e){q={}}"
     "var o={utm_source:clean(q.utm_source),utm_medium:clean(q.utm_medium),utm_campaign:clean(q.utm_campaign),utm_content:clean(q.utm_content),"
     'referrer_host:clean(refHost(),253),landing:clean(location.pathname||"/",300),ts:Date.now()};'
@@ -553,10 +552,17 @@ ATTR_JS = (
     'if(o.utm_source)parts.push("utm_source="+o.utm_source);if(o.utm_medium)parts.push("utm_medium="+o.utm_medium);'
     'if(o.utm_campaign)parts.push("utm_campaign="+o.utm_campaign);if(o.utm_content)parts.push("utm_content="+o.utm_content);'
     'if(o.referrer_host)parts.push("ref="+o.referrer_host);if(o.landing)parts.push("landing="+o.landing)}'
-    'from=refFrom();if(from)parts.push("from="+from);'
+    'from=queryFrom();if(!from||from===(location.pathname||"/"))from=refFrom();if(from&&from!==(location.pathname||"/"))parts.push("from="+from);'
     'var s=parts.length?parts.join("; "):"ref=direct";return s.length>MAX?s.slice(0,MAX):s}'
     'window.__ssAttrNotes=function(){try{return notes(read()||capture())}catch(e){return"ref=direct"}};'
     "try{capture()}catch(e){}"
+    'function carried(){var from=queryFrom();if(!from&&location.pathname.replace(/\\/+$/,"")==="/store-audit")from=safePath(refFrom());return from}'
+    'function stampTeardown(a){var href,from,base;if(!a)return;href=a.getAttribute("href")||"";base=href.split("?")[0].split("#")[0];'
+    'if(base!=="/teardown/"||href.indexOf("from=")>=0)return;from=carried();if(!from||from===location.pathname)return;'
+    'a.setAttribute("href","/teardown/?from="+encodeURIComponent(from))}'
+    "function stampAll(){var nodes=document.querySelectorAll('a[href=\"/teardown/\"],a[href^=\"/teardown/?\"]'),i;for(i=0;i<nodes.length;i++)stampTeardown(nodes[i])}"
+    'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",stampAll);else stampAll();'
+    'document.addEventListener("click",function(e){var t=e.target,a;if(!t||!t.closest)return;a=t.closest("a");stampTeardown(a)},true);'
     "})();"
 )
 TAGS_UL = '<ul class="mt-14 flex flex-wrap gap-2'
@@ -1149,13 +1155,35 @@ def upsert_article_promo(h: str, where: str) -> str:
     return h[:at] + ARTICLE_PROMO + "\n" + h[at:]
 
 
+def public_path(where: str) -> str:
+    """Trailing-slash path for a built page, from its repo-relative file path."""
+    parent = Path(where).parent.as_posix()
+    return "/" if parent in (".", "") else f"/{parent.strip('/')}/"
+
+
+def teardown_cta(where: str) -> str:
+    """End-of-post card. The checklist link names this post in ?from=."""
+    audit_href = f"{AUDIT_PATH}?from={public_path(where)}"
+    return (
+        f"{TEARDOWN_CTA_START}"
+        '<aside class="not-prose ss-teardown-cta" aria-label="Book a teardown">'
+        '<p class="font-mono text-[0.72rem] uppercase tracking-[0.24em] text-ploy-accent-primary">Next step</p>'
+        '<p class="mt-4 font-heading text-2xl leading-tight tracking-tight text-ploy-text-primary sm:text-3xl">Start with a 30-minute store teardown.</p>'
+        f'<p class="{TEARDOWN_NOTE_CLASS}">{TEARDOWN_NOTE}</p>'
+        f'<a href="{TEARDOWN_PATH}" class="ss-teardown-cta-button mt-8 {BUTTON_CLASS}">{TEARDOWN_LABEL}</a>'
+        f'<p class="mt-4 text-sm leading-relaxed text-ploy-text-secondary"><a href="{esc(audit_href)}" class="{AUDIT_LINK_CLASS}">{AUDIT_LINE}</a></p>'
+        "</aside>"
+        f"{TEARDOWN_CTA_END}"
+    )
+
+
 def upsert_teardown_cta(h: str, where: str) -> str:
     """Put exactly one teardown card in a post, directly before the author box."""
     h = re.sub(re.escape(TEARDOWN_CTA_START) + ".*?" + re.escape(TEARDOWN_CTA_END) + r"\s?", "", h, flags=re.S)
     i = h.find(AUTHOR_BOX_START)
     if i < 0:
         raise BuildError(f"{where}: author box not found, cannot place the teardown card")
-    return h[:i] + TEARDOWN_CTA + " " + h[i:]
+    return h[:i] + teardown_cta(where) + " " + h[i:]
 
 
 def has_teardown_form(h: str) -> bool:
