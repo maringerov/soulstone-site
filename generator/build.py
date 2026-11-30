@@ -286,6 +286,7 @@ TEARDOWN_CTA = (
     '<p class="mt-4 font-heading text-2xl leading-tight tracking-tight text-ploy-text-primary sm:text-3xl">Start with a 30-minute store teardown.</p>'
     f'<p class="{TEARDOWN_NOTE_CLASS}">{TEARDOWN_NOTE}</p>'
     f'<a href="{TEARDOWN_PATH}" class="ss-teardown-cta-button mt-8 {BUTTON_CLASS}">{TEARDOWN_LABEL}</a>'
+    '<p class="mt-4 text-sm leading-relaxed text-ploy-text-secondary"><a href="/store-audit/" class="text-ploy-accent-primary underline underline-offset-4 transition-opacity hover:opacity-80">Want to walk the store yourself first?</a></p>'
     "</aside>"
     f"{TEARDOWN_CTA_END}"
 )
@@ -320,14 +321,22 @@ LATEST_WRITING_COUNT = 3
 HOMEPAGE_BUNDLE = "_ploy_static/_astro/page.Br0xdvU1.js"
 HOMEPAGE_LATEST_CONST = re.compile(r'const W=("(?:[^"\\]|\\.)*");')
 HOMEPAGE_FORM_CONST = re.compile(r'const T=("(?:[^"\\]|\\.)*");')
-TEARDOWN_REVENUE_BANDS = ["Under 1M", "1 to 5M", "5 to 20M", "20M plus", "Prefer not to say"]
+TEARDOWN_ROLES = ["Founder", "CMO", "E-com lead", "Other"]
+TEARDOWN_REVENUE_BANDS = ["<€5M", "€5 to €15M", "€15 to €50M", "€50M+"]
+TEARDOWN_SENT_LOW_REVENUE = (
+    "Thanks for writing. I usually work with brands doing €5M and up, so a teardown may not be the right fit. "
+    "The store audit checklist is yours to use at soulstone.co/store-audit/ - and you're welcome to email me if a short pointer would help."
+)
 TEARDOWN_FORM = (
     f'<form class="ss-form not-prose" data-ss-teardown action="{TEARDOWN_ENDPOINT}" method="post" accept-charset="UTF-8" aria-label="Teardown request">'
     '<div class="ss-form-grid">'
     '<div class="ss-field"><label for="td-name">Name</label><input id="td-name" name="name" type="text" required autocomplete="name"></div>'
     '<div class="ss-field"><label for="td-email">Email</label><input id="td-email" name="email" type="email" required autocomplete="email" inputmode="email"></div>'
+    '<div class="ss-field"><label for="td-role">Role</label><select id="td-role" name="role" required><option value="">Choose one</option>'
+    + "".join(f"<option>{r}</option>" for r in TEARDOWN_ROLES)
+    + "</select></div>"
     '<div class="ss-field ss-field-wide"><label for="td-store">Store URL</label><input id="td-store" name="store_url" type="url" required autocomplete="url" inputmode="url" placeholder="https://yourstore.com"></div>'
-    '<div class="ss-field"><label for="td-revenue">Annual revenue</label><select id="td-revenue" name="revenue_band"><option value="">Choose a band</option>'
+    '<div class="ss-field"><label for="td-revenue">Annual revenue</label><select id="td-revenue" name="revenue_band" required><option value="">Choose a band</option>'
     + "".join(f"<option>{b}</option>" for b in TEARDOWN_REVENUE_BANDS)
     + "</select></div>"
     '<div class="ss-field"><label for="td-country">Country</label><input id="td-country" name="country" type="text" autocomplete="country-name"></div>'
@@ -373,7 +382,7 @@ TEARDOWN_SENT_TEXT = "Thanks, I'll reply within one working day."
 TEARDOWN_FAILED_TEXT = "The request did not go through. Email me instead: "
 TEARDOWN_FORM_JS = (
     "(function(){if(window.__ssTeardown)return;window.__ssTeardown=1;"
-    f'var d=document,S="form[data-ss-teardown]",MAIL="{TEARDOWN_EMAIL}",SENT="{TEARDOWN_SENT_TEXT}",FAILED="{TEARDOWN_FAILED_TEXT}";'
+    f'var d=document,S="form[data-ss-teardown]",MAIL="{TEARDOWN_EMAIL}",SENT="{TEARDOWN_SENT_TEXT}",LOW="{TEARDOWN_SENT_LOW_REVENUE}",FAILED="{TEARDOWN_FAILED_TEXT}";'
     "function each(list,fn){for(var i=0;i<list.length;i++)fn(list[i])}"
     'function field(f,n){return f.querySelector(\'[name="\'+n+\'"]\')}'
     'function status(f){return f.querySelector(".ss-form-status")}'
@@ -388,13 +397,13 @@ TEARDOWN_FORM_JS = (
     "var m=message(f,el);setError(f,el,m);if(m&&!first)first=el});"
     'if(first){status(f).textContent="Please check the highlighted fields.";first.focus()}else status(f).textContent="";return!first}'
     'function busy(f,on){var b=button(f);if(!b)return;if(!b.getAttribute("data-label"))b.setAttribute("data-label",b.textContent);b.disabled=on;b.textContent=on?"Sending":b.getAttribute("data-label");f.setAttribute("data-busy",on?"1":"")}'
-    'function sent(f){busy(f,false);f.classList.add("ss-form-sent");var s=status(f);s.textContent=SENT;s.setAttribute("tabindex","-1");s.focus()}'
+    'function sent(f){busy(f,false);f.classList.add("ss-form-sent");var s=status(f),rev=field(f,"revenue_band");s.textContent=rev&&rev.value==="<€5M"?LOW:SENT;s.setAttribute("tabindex","-1");s.focus()}'
     'function failed(f){busy(f,false);var s=status(f);s.textContent=FAILED;var a=d.createElement("a");a.href=mailto(f);a.textContent=MAIL;s.appendChild(a);s.appendChild(d.createTextNode("."))}'
     'function val(f,n){var el=field(f,n);return el?el.value.trim():""}'
-    'function mailto(f){var lines=["Name: "+val(f,"name"),"Email: "+val(f,"email"),"Store: "+val(f,"store_url"),"Revenue: "+val(f,"revenue_band"),"Country: "+val(f,"country"),"","Main problem:",val(f,"main_problem"),"","Attribution:",val(f,"notes")];'
+    'function mailto(f){var lines=["Name: "+val(f,"name"),"Email: "+val(f,"email"),"Role: "+val(f,"role"),"Store: "+val(f,"store_url"),"Revenue: "+val(f,"revenue_band"),"Country: "+val(f,"country"),"","Main problem:",val(f,"main_problem"),"","Attribution:",val(f,"notes")];'
     'return"mailto:"+MAIL+"?subject="+encodeURIComponent("Teardown request")+"&body="+encodeURIComponent(lines.join("\\n"))}'
     'function attrNotes(){try{if(typeof window.__ssAttrNotes==="function"){var v=window.__ssAttrNotes();if(v)return String(v).slice(0,1000)}}catch(e){}return"ref=direct"}'
-    'function stamp(f){var src=field(f,"source_page");if(src)src.value=(location.pathname||"/").slice(0,300);var n=field(f,"notes");if(n)n.value=attrNotes()}'
+    'function stamp(f){var src=field(f,"source_page");if(src)src.value=(location.pathname||"/").slice(0,300);var n=field(f,"notes"),role=field(f,"role"),base=attrNotes(),parts=[];if(role&&role.value.trim())parts.push("Role: "+role.value.trim()+".");if(base)parts.push(base);var joined=parts.join(" ");if(n)n.value=joined.length>1000?joined.slice(0,1000):joined}'
     "function canFetch(){return!!(window.fetch&&window.Promise&&window.URLSearchParams&&window.FormData)}"
     'function viaFetch(f){return fetch(f.action,{method:"POST",mode:"no-cors",credentials:"omit",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})}'
     'function viaFrame(f){var name="ss-td-"+Date.now(),fr=d.createElement("iframe"),started=false;fr.name=name;fr.setAttribute("aria-hidden","true");fr.tabIndex=-1;'
@@ -422,6 +431,21 @@ TEARDOWN_CSS = (
     ".ss-hero-copy .ss-hero-intro{order:1}}"
 )
 TEARDOWN_HEAD = f"<style>{TEARDOWN_CSS}</style>"
+STORE_AUDIT_CSS = (
+    ".ss-audit-download{margin:2rem 0}"
+    ".ss-audit-checklist{margin-top:2.5rem}"
+    ".ss-audit-section{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid color-mix(in oklab,var(--ploy-border-primary)70%,transparent)}"
+    ".ss-audit-section:first-child{border-top:0;padding-top:0;margin-top:1.5rem}"
+    ".ss-audit-section h3{font-family:var(--font-heading);font-size:1.25rem;line-height:1.3;margin:0 0 .75rem;color:var(--ploy-text-primary)}"
+    ".ss-audit-item{display:flex;gap:.85rem;align-items:flex-start;padding:.55rem 0;border-top:1px solid color-mix(in oklab,var(--ploy-border-primary)50%,transparent)}"
+    ".ss-audit-item:first-of-type{border-top:0}"
+    ".ss-audit-box{flex:none;width:.85rem;height:.85rem;margin-top:.3rem;border:1px solid var(--ploy-text-secondary);background:var(--ploy-neutral-primary-s2)}"
+    ".ss-audit-item p{margin:0;color:var(--ploy-text-secondary)}"
+    ".ss-audit-legend{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ploy-text-secondary)}"
+    ".ss-audit-cta{margin-top:3rem;padding:1.5rem;border:1px solid color-mix(in oklab,var(--ploy-accent-primary)40%,transparent);border-top:2px solid var(--ploy-accent-primary);background:color-mix(in oklab,var(--ploy-neutral-secondary)92%,transparent)}"
+    "@media (min-width:40rem){.ss-audit-cta{padding:2rem}}"
+)
+STORE_AUDIT_HEAD = f"<style>{STORE_AUDIT_CSS}</style>"
 # Favicon and app icons. The SVG carries a solid rounded-square background so
 # the mark reads on light and dark browser tabs; the ICO is the fallback for
 # browsers without SVG favicon support and Safari uses the apple-touch-icon.
@@ -1380,7 +1404,7 @@ def render_llms(site: Site, posts: list[dict]) -> str:
 
 
 # -------------------------------------------------------- shared head pass
-def head_block(site: Site, with_form: bool = False) -> str:
+def head_block(site: Site, with_form: bool = False, with_audit: bool = False) -> str:
     """The shared head block; with_form adds the teardown form styles and script."""
     img = site.abs_url(site.cfg["og_image"])
     feed = site.cfg["feed"]
@@ -1400,6 +1424,7 @@ def head_block(site: Site, with_form: bool = False) -> str:
         f"{ARTICLE_PROMO_HEAD}"
         f"{TEARDOWN_HEAD}"
         f"{TEARDOWN_FORM_HEAD if with_form else ''}"
+        f"{STORE_AUDIT_HEAD if with_audit else ''}"
         f"{HEAD_END}"
     )
 
@@ -1476,7 +1501,8 @@ def apply_head(site: Site, h: str, where: str) -> str:
     m = re.search(r'<meta property="og:url" content="[^"]*"\s*/?>', h)
     if not m:
         raise BuildError(f"{where}: no og:url meta, cannot place head block")
-    h = h[: m.end()] + head_block(site, with_form=has_teardown_form(h)) + h[m.end():]
+    with_audit = where == "store-audit/index.html"
+    h = h[: m.end()] + head_block(site, with_form=has_teardown_form(h), with_audit=with_audit) + h[m.end():]
 
     path = site.path(url[len(site.origin):])
 

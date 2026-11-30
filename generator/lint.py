@@ -81,11 +81,13 @@ TEARDOWN_PATH = "/teardown/"
 TEARDOWN_FORM_START = "<!-- teardown-form:start -->"
 TEARDOWN_FORM_END = "<!-- teardown-form:end -->"
 TEARDOWN_FORM_OPEN = '<form class="ss-form not-prose" data-ss-teardown action="https://script.google.com/macros/s/'
-TEARDOWN_FORM_FIELDS = ["name", "email", "store_url", "revenue_band", "country", "main_problem", "source_page", "notes", "website"]
+TEARDOWN_FORM_FIELDS = ["name", "email", "role", "store_url", "revenue_band", "country", "main_problem", "source_page", "notes", "website"]
 TEARDOWN_FORM_PARTS = [
     ('name="name" type="text" required', "required name field"),
     ('name="email" type="email" required', "required email field"),
+    ('name="role" required', "required role field"),
     ('name="store_url" type="url" required', "required store_url field"),
+    ('name="revenue_band" required', "required revenue_band field"),
     ('<input type="hidden" name="source_page"', "hidden source_page field"),
     ('<input type="hidden" name="notes" value="ref=direct">', "hidden notes field"),
     ('<div class="ss-form-hp" aria-hidden="true"><label for="td-website">Website</label><input id="td-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>', "honeypot"),
