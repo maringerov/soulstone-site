@@ -8,6 +8,8 @@ lastmod: 2026-10-23
 
 A free 30-minute look at your Shopify or Shopify Plus store, and a clear view of what to fix first.
 
+Want to walk the store yourself first? [Run the store audit checklist](/store-audit/).
+
 ## What a teardown is
 
 A fast, focused diagnostic of your store. We look at your product pages, navigation, checkout flow and performance, and identify where revenue is most likely leaking. Most overgrown stores reveal the same revenue leaks within 30 minutes.
