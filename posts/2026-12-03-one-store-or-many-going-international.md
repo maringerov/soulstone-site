@@ -52,9 +52,9 @@ These are the rules as Shopify's Help Center states them today. They can change,
 
 ## What I look at on a real store
 
-On a premium skincare store from the Netherlands that I reviewed this autumn, the structure was already sensible: one Shopify store, one catalog, and three country domains run through Markets. The same products and the same stock sat behind every domain.
+On one store I reviewed this autumn, the structure was already sensible: one Shopify store, one catalog, and a few country domains run through Markets. The same products and the same stock sat behind every domain.
 
-The gaps were in the finishing. A fourth country was promised in the brand's own copy, but its domain only redirected to the main site and no market sat behind it. Pound badges showed on euro prices. One country's checkout still showed text in the wrong language.
+The gaps were in the finishing. Another country was promised in the brand's own copy, but its domain only redirected to the main site and no market sat behind it. Some prices showed the wrong currency badge. One country's checkout still showed text in the wrong language.
 
 So the question there was not "one store or many". It was "finish the markets you have, and be honest about the ones you don't". That is a smaller and cheaper job than a second store, and it is the most common situation I find. Translation is a separate question. Structure comes first, then language.
 
