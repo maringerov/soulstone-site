@@ -8,9 +8,9 @@ lastmod: 2026-11-30
 
 Walk your live store on a phone, from the product page to checkout, and mark the leaks that usually cap growth.
 
-Marketing can be working and the store can still be where growth stops. This is a short checklist I use when I look at a premium Shopify or Shopify Plus store. You can run it yourself in about 20 minutes. If you then want a second pair of eyes, book a free 30-minute teardown.
-
 <p class="ss-audit-download not-prose"><a class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-button uppercase tracking-[0.12em] font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ploy-accent-primary/60 bg-ploy-accent-primary text-ploy-button-primary-text hover:bg-ploy-accent-primary-400 h-14 px-8 text-[0.8rem]" href="/assets/shopify-plus-store-audit-checklist.pdf" download>Download the checklist (PDF)</a></p>
+
+Marketing can be working and the store can still be where growth stops. This is a short checklist I use when I look at a premium Shopify or Shopify Plus store. You can run it yourself in about 20 minutes. If you then want a second pair of eyes, book a free 30-minute teardown.
 
 ## How to use it
 
@@ -18,7 +18,7 @@ Open your best-selling product page on your phone, in a private window if you ca
 
 The checklist is below, and in the PDF.
 
-<p class="ss-audit-legend not-prose">Mark each line &nbsp; pass &nbsp;·&nbsp; leak &nbsp;·&nbsp; not sure</p>
+<p class="ss-audit-legend not-prose">Mark each line &nbsp; pass &nbsp;·&nbsp; leak &nbsp;·&nbsp; <span class="ss-audit-keep">not sure</span></p>
 
 <div class="ss-audit-checklist not-prose">
 <section class="ss-audit-section">

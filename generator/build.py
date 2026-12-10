@@ -424,6 +424,9 @@ TEARDOWN_CSS = (
     ".ss-hero-copy .ss-hero-intro{order:1}}"
 )
 TEARDOWN_HEAD = f"<style>{TEARDOWN_CSS}</style>"
+# .ss-audit-keep keeps "not sure" on one line in the legend at 390px.
+# The PDF download sits above the second intro paragraph (pages/store-audit.md)
+# so the fixed consent strip does not cover its label on a 390px first screen.
 STORE_AUDIT_CSS = (
     ".ss-audit-download{margin:2rem 0}"
     ".ss-audit-checklist{margin-top:2.5rem}"
@@ -435,6 +438,7 @@ STORE_AUDIT_CSS = (
     ".ss-audit-box{flex:none;width:.85rem;height:.85rem;margin-top:.3rem;border:1px solid var(--ploy-text-secondary);background:var(--ploy-neutral-primary-s2)}"
     ".ss-audit-item p{margin:0;color:var(--ploy-text-secondary)}"
     ".ss-audit-legend{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ploy-text-secondary)}"
+    ".ss-audit-keep{white-space:nowrap}"
     ".ss-audit-cta{margin-top:3rem;padding:1.5rem;border:1px solid color-mix(in oklab,var(--ploy-accent-primary)40%,transparent);border-top:2px solid var(--ploy-accent-primary);background:color-mix(in oklab,var(--ploy-neutral-secondary)92%,transparent)}"
     "@media (min-width:40rem){.ss-audit-cta{padding:2rem}}"
 )
