@@ -21,7 +21,7 @@
 <p>Before I open the theme, I open <code>/products/&lt;handle&gt;.js</code> on the storefront. It returns the product JSON the theme renders from, including <code>price</code> and <code>compare_at_price</code> per variant. If the JSON is wrong, the theme is showing the truth about bad data, and a theme fix would only hide it.</p>
 <p>Here the JSON showed something extra. The affected variants had a compare-at price equal to the price. The manual fix had set compare-at to the regular price instead of clearing it. Most themes only show a sale badge when compare-at is higher than the price, so the page looked fine for a few hours. It was still wrong data, and I'll come back to why that matters.</p>
 <h2 id="2-rule-out-markets-and-b2b-pricing">2. Rule out Markets and B2B pricing</h2>
-<p>Next I checked the price lists. The store sells in several countries and has a B2B catalog. A fixed price on a market or a catalog overrides the base price for that audience, and it is easy to forget it exists.</p>
+<p>Next I checked the price lists. The store <a href="/blog/one-store-or-many-going-international/">sells in several countries</a> and has a B2B catalog. A fixed price on a market or a catalog overrides the base price for that audience, and it is easy to forget it exists.</p>
 <p>All of them were relative adjustments at zero, with no fixed prices on these variants. So they mirrored the base price and could not cause a revert. A few minutes, and one suspect gone.</p>
 <h2 id="3-compare-tags-and-metafields-across-the-affected-products">3. Compare tags and metafields across the affected products</h2>
 <p>Systems that write to Shopify usually leave fingerprints: tags, metafield namespaces, a field they update in the same second as every write.</p>

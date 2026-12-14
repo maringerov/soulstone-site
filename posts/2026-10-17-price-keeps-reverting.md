@@ -25,7 +25,7 @@ Here the JSON showed something extra. The affected variants had a compare-at pri
 
 ## 2. Rule out Markets and B2B pricing
 
-Next I checked the price lists. The store sells in several countries and has a B2B catalog. A fixed price on a market or a catalog overrides the base price for that audience, and it is easy to forget it exists.
+Next I checked the price lists. The store [sells in several countries](/blog/one-store-or-many-going-international/) and has a B2B catalog. A fixed price on a market or a catalog overrides the base price for that audience, and it is easy to forget it exists.
 
 All of them were relative adjustments at zero, with no fixed prices on these variants. So they mirrored the base price and could not cause a revert. A few minutes, and one suspect gone.
 

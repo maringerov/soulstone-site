@@ -115,7 +115,7 @@ To save data, an extension writes cart attributes, line item attributes or metaf
 
 When the change alters the outcome of the checkout rather than how it looks:
 
-- A discount the admin can't express: a tiered gift, a price that depends on a customer metafield, a bundle.
+- [A discount the admin can't express](/blog/shopify-functions-automatic-discounts/): a tiered gift, a price that depends on a customer metafield, a bundle.
 - Hiding, reordering or renaming payment methods: no cash on delivery above an amount, invoice payment for approved B2B customers only.
 - The same for delivery options: hide express for bulky items, rename a rate per market, hide options for PO boxes.
 - Validation that stops the buyer: an order maximum, a product that can't ship to a country, a variant flagged as sold out before the warehouse count reaches zero.

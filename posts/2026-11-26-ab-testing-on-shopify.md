@@ -27,7 +27,7 @@ A testing app that does the split and the measuring. Look for three things:
 2. It reports revenue per visitor and, ideally, profit per visitor, with new and returning visitors apart.
 3. It doesn't slow the page down or make it flicker. A test that changes the page after it loads is partly testing the flicker.
 
-Shopify's own assistant, Sidekick, can now run tests against AI-simulated shoppers (Shopify calls it SimGym). I see it as a quick first read on an idea before you spend real traffic on it. It doesn't replace real buyers with real money.
+Shopify's own assistant, [Sidekick](/blog/shopify-sidekick-admin-assistant/), can now run tests against AI-simulated shoppers (Shopify calls it SimGym). I see it as a quick first read on an idea before you spend real traffic on it. It doesn't replace real buyers with real money.
 
 ## How do I design a test I can trust?
 

@@ -43,7 +43,7 @@ Then write down how the switches interact, because they will. A product can be b
 
 ## Why does a gift need to match in two places?
 
-On Shopify, the cart and the checkout are run by different code. A spend-based gift is usually added by the theme or a cart app, and made free by a discount or a checkout function. If the theme says the first tier unlocks at one amount and the checkout rule says another, the shopper sees a free gift in the cart and pays for it at checkout. Or the gift appears and then vanishes.
+On Shopify, the cart and the checkout are run by different code. A spend-based gift is usually added by the theme or a cart app, and made free by a [discount or a checkout function](/blog/shopify-functions-automatic-discounts/). If the theme says the first tier unlocks at one amount and the checkout rule says another, the shopper sees a free gift in the cart and pays for it at checkout. Or the gift appears and then vanishes.
 
 That store's guide starts with one line: you always update two screens. Same gifts, same order, same spend amounts. Theme settings first, then the checkout app, then save both. It sounds basic. It is also the step that gets skipped at 17:00 on the day before a campaign starts.
 
@@ -69,7 +69,7 @@ The same idea works for launch edits, campaign banners and gift messaging. If th
 Run the campaign in a real cart on a preview theme, on phone and desktop. The list we use:
 
 1. Gifts and discounts are switched on, and every active tier has a product and a spend amount.
-2. Thresholds are checked for each market, including any country overrides.
+2. Thresholds are checked for each market, including any country overrides. Country overrides assume [one store with Markets](/blog/one-store-or-many-going-international/), not a separate store per country.
 3. Below the threshold there is no gift. At the threshold the gift adds itself. Change the quantity and check that the gift moves up or down a tier.
 4. The gift line is free at checkout, not only in the cart. A price test is a different flow; the [price testing post](/blog/ab-test-product-prices-shopify/) covers that.
 5. Hidden products are out of search and listings, and present in the one collection they belong to.
