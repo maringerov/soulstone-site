@@ -93,6 +93,6 @@ If tiles are already live on your store, yes: refresh the baseline screenshot an
 
 ### What about the rest of the Edition?
 
-Most of the 150+ updates sit outside checkout: Sidekick, Canvas, Catalog, Shop, admin chrome, developer tools. Useful later. For the next three weeks, the checkout question is narrow: what can a shopper already use, and what is only on a slide.
+Most of the 150+ updates sit outside checkout: [Sidekick](/blog/shopify-sidekick-admin-assistant/), Canvas, Catalog, Shop, admin chrome, developer tools. Useful later. For the next three weeks, the checkout question is narrow: what can a shopper already use, and what is only on a slide.
 
 If you want a short read on whether your checkout is ready for the traffic you are buying, I'm happy to look.

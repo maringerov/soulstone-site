@@ -85,7 +85,7 @@ Both are easier to run than a price test, and they need the same measurement.
 ## Rolling out a winner
 
 1. Roll out in steps, for example from 30% of traffic upward, and keep a small control for a while.
-2. Write the price into the Shopify product, and into each Markets catalog for other currencies. Some testing apps can export the winning prices in Markets catalog format.
+2. Write the price into the Shopify product, and into each Markets catalog for other currencies. Selling those other currencies from one admin is the [one store with Markets](/blog/one-store-or-many-going-international/) setup. Some testing apps can export the winning prices in Markets catalog format.
 3. Update the shopping feed, email templates and any copy that names the price.
 4. Write down why you think it won. That reason is the next test.
 

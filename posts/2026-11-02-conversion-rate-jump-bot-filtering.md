@@ -73,6 +73,8 @@ Checkout layout is a separate baseline. [Shopify Fall 26 Edition checkout](/blog
 4. Open the Analytics overview for the same dates and look at orders, sales and customers.
 5. If sessions moved and orders didn't, the update explains it. Write that down next to the chart.
 
+You can ask the same question in plain words with [Sidekick in the Shopify admin](/blog/shopify-sidekick-admin-assistant/), then check the report before a number goes further.
+
 If you run a headless storefront, Shopify notes that filters and session behaviour can differ depending on how storefront analytics are set up. Have your developer check it before you trust the new numbers.
 
 ## Questions I get about this

@@ -34,7 +34,7 @@ The best resource you have is your own data. A short weekly read:
 3. Revenue by channel, including the AI channels if you sell through them.
 4. Top products by revenue and by returns.
 
-Two things to keep in mind. This autumn Shopify started [filtering more bot traffic](/blog/conversion-rate-jump-bot-filtering/), so a jump in conversion rate can be a measurement change, not a better store. And Sidekick, the assistant inside the admin, is now a fair way to ask a quick question of your own data in plain words. I'd still check the number in the report before it goes in a board deck.
+Two things to keep in mind. This autumn Shopify started [filtering more bot traffic](/blog/conversion-rate-jump-bot-filtering/), so a jump in conversion rate can be a measurement change, not a better store. And [Sidekick](/blog/shopify-sidekick-admin-assistant/), the assistant inside the admin, is now a fair way to ask a quick question of your own data in plain words. I'd still check the number in the report before it goes in a board deck.
 
 ## A short calendar of platform deadlines
 
