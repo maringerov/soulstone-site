@@ -25,7 +25,7 @@ Outputs (generator-owned, never hand edit)
     The hidden notes field carries first-touch attribution (or ref=direct)
   the homepage Latest writing list (three newest posts) between the
     latest-writing markers, and the matching const W in the HomePage bundle
-  sitemap-0.xml, sitemap-index.xml, rss.xml, site.webmanifest, llms.txt
+  sitemap.xml, sitemap-0.xml, sitemap-index.xml, rss.xml, site.webmanifest, llms.txt
   the shared head block (og:image, twitter card, RSS link, favicon and app
   icon links, web app manifest, theme-color, mobile navigation styles and
   script, the Win Chat promo banner styles and script, the teardown card and
@@ -999,9 +999,9 @@ def parse_legacy_posts(site: Site, skip: set[str]) -> list[dict]:
         for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
             data = json.loads(raw)
             nodes = data.get("@graph", [data])
-            art = next((n for n in nodes if n.get("@type") == "Article"), art)
+            art = next((n for n in nodes if n.get("@type") in ("Article", "BlogPosting")), art)
         if not art:
-            raise BuildError(f"blog/{slug}/index.html: no Article JSON-LD, cannot read post metadata")
+            raise BuildError(f"blog/{slug}/index.html: no BlogPosting JSON-LD, cannot read post metadata")
         tail = h.split(TAGS_UL, 1)[-1]
         tags = re.findall(r'<a href="/tag/([^"/]+)/?"', tail.split("</ul>", 1)[0])
         posts.append(
@@ -1027,7 +1027,7 @@ def post_jsonld(site: Site, p: dict) -> str:
         site.person_node(),
         site.website_node(),
         {
-            "@type": "Article",
+            "@type": "BlogPosting",
             "@id": url + "#article",
             "headline": p["title"],
             "description": p["description"],
@@ -1554,7 +1554,8 @@ def apply_head(site: Site, h: str, where: str) -> str:
             continue
         if t == "WebSite":
             n = site.website_node()
-        if t == "Article":
+        if t in ("Article", "BlogPosting"):
+            n["@type"] = "BlogPosting"
             n["author"] = {"@id": site.person_id()}
             n["publisher"] = {"@id": site.business_id()}
             if not n.get("image") or is_default_card(n["image"], site):
@@ -1629,7 +1630,9 @@ def build(root: Path, include_drafts: bool) -> dict:
             shutil.rmtree(stale.parent)
             print(f"removed stale tag page tag/{stale.parent.name}")
 
-    write("sitemap-0.xml", render_sitemap(site, posts, tags, indexable, md_pages, today))
+    sitemap = render_sitemap(site, posts, tags, indexable, md_pages, today)
+    write("sitemap-0.xml", sitemap)
+    write("sitemap.xml", sitemap)
     write("sitemap-index.xml", render_sitemap_index(site))
     write(site.cfg["feed"]["path"].lstrip("/"), render_rss(site, posts, today))
     write("site.webmanifest", render_manifest(site))

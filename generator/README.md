@@ -34,7 +34,7 @@ both places but not text drift between them.
    duplicate of either fails the build.
 
    `faq_schema: true` adds a `FAQPage` node to the post's JSON-LD, next to the
-   `Article` and `BreadcrumbList`. The questions come from the last H2 whose
+   `BlogPosting` and `BreadcrumbList`. The questions come from the last H2 whose
    text contains "FAQ" or "Questions": every H3 under it is a question and the
    text up to the next H3 (or the next H2) is the answer, flattened to plain
    text. The build fails if the flag is set and that section or its H3s are
@@ -76,7 +76,7 @@ both places but not text drift between them.
 | `blog/index.html`, `tag/<tag>/index.html` | all posts (Markdown and legacy HTML) |
 | the teardown request form between `<!-- teardown-form:start -->` / `:end -->` on `/` and `/teardown/` | `TEARDOWN_FORM` in `build.py`, see Teardown request form below |
 | the homepage Latest writing list between `<!-- latest-writing:start -->` / `:end -->` on `/`, and `const W` in the HomePage bundle | the three newest posts, see Latest writing below |
-| `sitemap-0.xml`, `sitemap-index.xml`, `rss.xml` | all posts plus `static_pages` in `site.json` and every `pages/*.md` |
+| `sitemap.xml`, `sitemap-0.xml`, `sitemap-index.xml`, `rss.xml` | all posts plus `static_pages` in `site.json` and every `pages/*.md`. `sitemap.xml` is the same urlset as `sitemap-0.xml`, so crawlers that request `/sitemap.xml` get every URL with `lastmod` |
 | `llms.txt` | `generator/templates/llms.txt` with the Journal list rendered from all posts |
 | `site.webmanifest` | `site_name`, `business.description` and `icons` in `site.json` plus `MANIFEST_ICONS` in `build.py` |
 | the shared head block on every page | `generator/site.json` (og:image, see Open Graph card below, twitter card, RSS link, favicon and app icon links, manifest, theme-color, ProfessionalService and Person JSON-LD) plus the mobile menu styles and script (`NAV_CSS`, `NAV_NOSCRIPT_CSS`, `NAV_JS` in `build.py`) |
@@ -164,7 +164,7 @@ python3 generator/icons.py --previews /tmp/previews   # also favicon-512.png and
 
 `assets/og-default-v2.jpg` (1200 x 630) is the image behind `og:image` and
 `twitter:image` on every page, the RSS channel image and the `image` of the
-ProfessionalService and Article JSON-LD. It is a plain asset, written by
+ProfessionalService and BlogPosting JSON-LD. It is a plain asset, written by
 `generator/og_image.py`: the dial texture from
 `assets/c6b425b1-moser-fume-dial-clean.png` scaled to cover the canvas and
 pulled down to near black under a gradient, with the copy set in the site's
@@ -184,7 +184,7 @@ git rm assets/og-default-v2.jpg          # the previous card
 python3 generator/build.py               # repoints every page, rss.xml and the JSON-LD
 ```
 
-The head pass also repoints the Article `image` baked into the five legacy
+The head pass also repoints the BlogPosting `image` baked into the five legacy
 posts whenever it names an earlier version of the default card
 (`DEFAULT_CARD_PREFIX` in `build.py`). The lint fails if any page or
 `rss.xml` references an `/assets/` file that does not exist. `og_image_alt`
