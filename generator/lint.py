@@ -356,6 +356,18 @@ def main() -> int:
             errors.append(f"{rel}: old Ploy favicon link still present")
         is_post = page.parent.parent == REPO / "blog"
         if is_post:
+            types = []
+            for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError:
+                    continue
+                nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+                if isinstance(nodes, list):
+                    types.extend(n.get("@type") for n in nodes if isinstance(n, dict))
+            if "BlogPosting" not in types:
+                errors.append(f"{rel}: missing BlogPosting JSON-LD")
+        if is_post:
             if title:
                 t = title.group(1)
                 if t in post_titles:
@@ -443,13 +455,16 @@ def main() -> int:
         if js.name.startswith("site-footer.") and '{label:"Store audit",href:"/store-audit/"}' not in text:
             errors.append(f"{rel}: footer bundle missing the Store audit link")
 
-    for xml in ["sitemap-0.xml", "sitemap-index.xml", "rss.xml"]:
+    for xml in ["sitemap.xml", "sitemap-0.xml", "sitemap-index.xml", "rss.xml"]:
         try:
             ET.fromstring((REPO / xml).read_bytes())
         except (ET.ParseError, FileNotFoundError) as e:
             errors.append(f"{xml}: {e}")
 
     sitemap = (REPO / "sitemap-0.xml").read_text(encoding="utf-8")
+    sitemap_xml = (REPO / "sitemap.xml").read_text(encoding="utf-8")
+    if sitemap_xml != sitemap:
+        errors.append("sitemap.xml: must match sitemap-0.xml")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
     if len(locs) != len(set(locs)):
         errors.append("sitemap-0.xml: duplicate <loc> entries")
@@ -461,8 +476,12 @@ def main() -> int:
             loc = page_url(page)
             if loc not in loc_set:
                 errors.append(f"sitemap-0.xml: blog post missing: {loc}")
+            if loc not in sitemap_xml:
+                errors.append(f"sitemap.xml: blog post missing: {loc}")
     if sitemap.count("<url>") != sitemap.count("<lastmod>"):
         errors.append("sitemap-0.xml: every <url> needs a <lastmod>")
+    if sitemap_xml.count("<url>") != sitemap_xml.count("<lastmod>"):
+        errors.append("sitemap.xml: every <url> needs a <lastmod>")
     if any(GOOGLE_VERIFICATION in loc for loc in locs):
         errors.append(f"sitemap-0.xml: {GOOGLE_VERIFICATION} must not be listed")
     for loc in locs:

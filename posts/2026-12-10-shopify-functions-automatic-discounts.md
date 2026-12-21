@@ -114,7 +114,7 @@ My short list:
 5. The start and end time, tested with the clock moved, in the store's time zone.
 6. The switch off, and the discount ends.
 
-Then keep the function's API version current. When a version is retired, Shopify runs the function on the oldest supported version, a schema you never tested.
+Then keep the function's API version current. When a version is retired, Shopify runs the function on the oldest supported version, a schema you never tested. The 2026-01 cutoff and the upgrade steps are in [Shopify API version 2026-01](/blog/shopify-api-version-2026-01-functions/).
 
 ## Questions I get about this
 

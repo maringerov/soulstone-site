@@ -86,7 +86,7 @@ Not automatically. Ask it to set the values back and publish that as a new chang
 
 ### Will Sidekick replace my developer?
 
-For admin work, it takes over a lot of small tasks, which is good. Theme architecture, custom apps, Functions and checkout extensions still need someone who owns the code. Sidekick can also generate simple admin apps now. That is the next post.
+For admin work, it takes over a lot of small tasks, which is good. Theme architecture, custom apps, Functions and checkout extensions still need someone who owns the code. Sidekick can also generate simple admin apps now. That is [the next post](/blog/building-admin-apps-with-shopify-sidekick/).
 
 ### Is it safe to use for discounts?
 

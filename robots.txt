@@ -38,4 +38,5 @@ Allow: /
 User-agent: *
 Allow: /
 
+Sitemap: https://soulstone.co/sitemap.xml
 Sitemap: https://soulstone.co/sitemap-index.xml
