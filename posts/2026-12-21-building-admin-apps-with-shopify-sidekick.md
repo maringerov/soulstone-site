@@ -33,7 +33,7 @@ Good examples are small, repeatable admin jobs:
 - A quick lookup screen that finds a customer and creates a one-off discount without clicking through five admin pages.
 - A lightweight internal tracker for merchandising tasks or seasonal launches.
 
-All of those sit inside the admin, read or write Admin API records, and save a team real minutes every week without adding another monthly SaaS subscription.
+All of those sit inside the admin, read or write Admin API records, and save a team real minutes every week without adding another monthly SaaS subscription. A shopper-facing widget is a different job. The check before another app goes in for that is [Shopify app bloat](/blog/shopify-app-bloat-build-it-yourself-with-ai/).
 
 ## What can Sidekick apps not do?
 
