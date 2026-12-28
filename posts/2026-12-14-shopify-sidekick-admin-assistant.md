@@ -26,6 +26,8 @@ This autumn a brand I work with asked me to scope how their ecommerce team shoul
 5. **First drafts of content.** Product descriptions and meta descriptions, ideally through a saved skill that holds your brand voice.
 6. **Flow automations.** Describe the rule, Sidekick builds the workflow, and you switch it on yourself.
 
+When those reporting questions need to sit in Claude or ChatGPT rather than in the admin, that is [connecting Shopify to an AI tool](/blog/connect-shopify-to-ai-tools-store-pulse/).
+
 ## How do the reviews work, and what should I watch?
 
 When Sidekick changes your store it collects the drafts in a Store changes card. A few details from Shopify's docs that matter in practice:

@@ -46,7 +46,7 @@ So "add the gift" is always a storefront or checkout job: theme code, an app's t
 
 My rule of thumb: native alone for a gift the shopper picks or a small campaign; theme logic for one gift at one threshold on a store that already has a developer touching the theme; an app when the campaigns change weekly and need a popup; the Function route on Plus when the gift is a core part of the offer and the rules are too specific for the admin.
 
-The one thing I push back on is adding a gift app to a store that already runs a discount or promotion app. Check whether the app you have does gifts first. [The hidden cost of app sprawl](/blog/hidden-cost-shopify-plus-app-sprawl/) is mostly a list of stores that didn't.
+The one thing I push back on is adding a gift app to a store that already runs a discount or promotion app. Check whether the app you have does gifts first. [The hidden cost of app sprawl](/blog/hidden-cost-shopify-plus-app-sprawl/) is mostly a list of stores that didn't. If the gift popup is only showing a discount Shopify already applies, [building that piece in the theme](/blog/shopify-app-bloat-build-it-yourself-with-ai/) can be enough.
 
 ## How do I make the gift add itself?
 
